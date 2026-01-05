@@ -15,8 +15,7 @@ import rahulshettyacademy.pageobjects.ProductCatalogue;
 
 public class ErrorValidationsTest extends BaseTest {
 
-	@Test
-	(groups= {"ErrorHandling"},retryAnalyzer=(Class<? extends IRetryAnalyzer>) Retry.class)
+	@Test(groups= {"ErrorHandling"},retryAnalyzer=Retry.class)
 	public void LoginErrorValidation() throws IOException, InterruptedException {
 
 	
