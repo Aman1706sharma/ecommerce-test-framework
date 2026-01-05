@@ -129,5 +129,4 @@ public class BaseTest {
 		}
 		return arr;
 	}
-	}
 }
