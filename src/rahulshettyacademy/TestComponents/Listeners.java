@@ -13,10 +13,10 @@ import com.aventstack.extentreports.Status;
 
 import rahulshettyacademy.resources.ExtentReporters;
 
-public class Listeners<ExtentTest> extends BaseTest implements ITestListener{
+public class Listeners extends BaseTest implements ITestListener{
 	com.aventstack.extentreports.ExtentTest test;
 	ExtentReports extent = ExtentReporters.getReportObject();
-	ThreadLocal<ExtentTest> extentTest = new ThreadLocal<ExtentTest>(); //Thread safe
+	ThreadLocal<com.aventstack.extentreports.ExtentTest> extentTest = new ThreadLocal<com.aventstack.extentreports.ExtentTest>(); //Thread safe
 	@Override
 	public void onTestStart(ITestResult result) {
 		// TODO Auto-generated method stub
