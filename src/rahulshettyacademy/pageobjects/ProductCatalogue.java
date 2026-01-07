@@ -4,6 +4,7 @@ package rahulshettyacademy.pageobjects;
 import java.util.List;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -50,7 +51,11 @@ public class ProductCatalogue extends AbstractComponents {
 	public void addProductToCart(String productName) throws InterruptedException
 	{
 		WebElement prod = getProductByName(productName);
-		prod.findElement(addToCart).click();
+		WebElement addButton = prod.findElement(addToCart);
+		waitForElementToBeClickable(addButton);
+		// Use JavascriptExecutor to avoid interception issues
+		JavascriptExecutor js = (JavascriptExecutor) driver;
+		js.executeScript("arguments[0].click();", addButton);
 		waitForElementToAppear(toastMessage);
 		waitForElementToDisappear(spinner);
 

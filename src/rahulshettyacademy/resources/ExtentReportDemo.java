@@ -10,6 +10,8 @@ import com.aventstack.extentreports.reporter.ExtentSparkReporter;
 
 public class ExtentReportDemo {
 
+private ExtentReports extent;
+
 @BeforeTest
 	public void config()
 	{
@@ -22,7 +24,7 @@ public class ExtentReportDemo {
     reporter.config().setDocumentTitle("Test Results");
     
     // Create main report object and attach reporter
-    ExtentReports extent = new ExtentReports();
+    extent = new ExtentReports();
     extent.attachReporter(reporter);
     extent.setSystemInfo("Tester", "Aman");
 	
@@ -33,7 +35,6 @@ public class ExtentReportDemo {
 
 public void initialDemo()
 {
-	ExtentReports extent = null;
 	extent.createTest("initialDemo");
 	System.setProperty("webdriver.chrome.driver","C:\\chromedriver.exe");
 	WebDriver driver =new ChromeDriver();

@@ -56,7 +56,7 @@
 <dependency>
     <groupId>org.seleniumhq.selenium</groupId>
     <artifactId>selenium-java</artifactId>
-    <version>4.19.1</version>
+    <version>4.25.0</version>
 </dependency>
 
   
@@ -75,7 +75,14 @@
     <artifactId>commons-io</artifactId>
     <version>2.15.1</version>
 </dependency>
+    
+    <!-- Note: a selenium-devtools-v<major> module may be added here if a matching CDP artifact is available for your Chrome version -->
   </dependencies>
+  
+  <properties>
+    <!-- Pin ChromeDriver version to match local Chrome installation; can be overridden via -Dchromedriver.version -->
+    <chromedriver.version>143.0.7499.192</chromedriver.version>
+  </properties>
   
       <build>
     <sourceDirectory>src</sourceDirectory>
@@ -85,6 +92,19 @@
         <version>3.13.0</version>
         <configuration>
           <release>21</release>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.2.5</version>
+        <configuration>
+          <suiteXmlFiles>
+            <suiteXmlFile>testng.xml</suiteXmlFile>
+          </suiteXmlFiles>
+          <systemPropertyVariables>
+            <chromedriver.version>${chromedriver.version}</chromedriver.version>
+          </systemPropertyVariables>
         </configuration>
       </plugin>
     </plugins>

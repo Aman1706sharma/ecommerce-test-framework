@@ -17,8 +17,8 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
-import io.cucumber.java.Before;
-import io.cucumber.java.After;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.AfterMethod;
 import org.testng.annotations.DataProvider;
 
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -47,10 +47,25 @@ public class BaseTest {
 
 		if (browserName.contains("chrome")) {
 			ChromeOptions options = new ChromeOptions();
-			WebDriverManager.chromedriver().setup();
+			// If a chromedriver version is provided (via -Dchromedriver.version), use it to pin the driver
+			String pinnedChromeDriver = System.getProperty("chromedriver.version");
+			if (pinnedChromeDriver != null && !pinnedChromeDriver.isEmpty()) {
+				WebDriverManager.chromedriver().driverVersion(pinnedChromeDriver).setup();
+			} else {
+				WebDriverManager.chromedriver().setup();
+			}
 			if(browserName.contains("headless")){
 			options.addArguments("headless");
-			}		
+			}
+			// Disable password manager notifications and prompts
+			options.addArguments("--disable-password-manager-reauthentication");
+			options.addArguments("--disable-blink-features=AutomationControlled");
+			options.addArguments("--disable-save-password-bubble");
+			options.setExperimentalOption("excludeSwitches", new String[]{"disable-popup-blocking", "enable-logging"});
+			options.addArguments("--disable-extensions");
+			options.addArguments("--no-first-run");
+			options.addArguments("--no-default-browser-check");
+			options.addArguments("--disable-dev-shm-usage");
 			driver = new ChromeDriver(options);
 			driver.manage().window().setSize(new Dimension(1440,900));//full screen
 
@@ -99,7 +114,7 @@ public class BaseTest {
 		
 	}
 	
-	@Before
+	@BeforeMethod
 	public LandingPage launchApplication() throws IOException
 	{
 		
@@ -111,11 +126,13 @@ public class BaseTest {
 		
 	}
 	
-	@After
+	@AfterMethod
 	
 	public void tearDown()
 	{
-		driver.close();
+		if(driver != null) {
+			driver.quit();
+		}
 	}
 	@DataProvider
 	public Object[][] getData() throws IOException

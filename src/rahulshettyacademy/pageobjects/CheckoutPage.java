@@ -2,6 +2,7 @@ package rahulshettyacademy.pageobjects;
 
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
@@ -43,7 +44,9 @@ public class CheckoutPage extends AbstractComponents {
 	
 	public ConfirmationPage submitOrder()
 	{
-		submit.click();
+		waitForElementToBeClickable(submit);
+		JavascriptExecutor js = (JavascriptExecutor) driver;
+		js.executeScript("arguments[0].click();", submit);
 		return new ConfirmationPage(driver);
 		
 		

@@ -2,11 +2,7 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite parallel="tests" name="Suite">
 
-<groups>
-<run>
-<include name="purchase"/>
-</run>
-</groups>
+<!-- No suite-level group filter so listed tests run as defined -->
   <test thread-count="5" name="Submit Order Test">
     <classes >
     

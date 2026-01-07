@@ -49,13 +49,14 @@ public class Listeners extends BaseTest implements ITestListener{
 		
 		String filePath = null;
 		try {
-			
-			filePath = getScreenshot(result.getMethod().getMethodName(),driver);
+			if(driver != null) {
+				filePath = getScreenshot(result.getMethod().getMethodName(),driver);
+				((com.aventstack.extentreports.ExtentTest) extentTest.get()).addScreenCaptureFromPath(filePath, result.getMethod().getMethodName());
+			}
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-		((com.aventstack.extentreports.ExtentTest) extentTest.get()).addScreenCaptureFromPath(filePath, result.getMethod().getMethodName());
 		
 		
 		//Screenshot, Attach to report

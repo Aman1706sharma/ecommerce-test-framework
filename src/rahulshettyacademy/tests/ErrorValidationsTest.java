@@ -1,4 +1,4 @@
-package rahulshettyacademy.tests;
+package rahulshettyacademy.tests.orig;
 
 import java.io.IOException;
 import java.util.List;
@@ -15,25 +15,17 @@ import rahulshettyacademy.pageobjects.ProductCatalogue;
 
 public class ErrorValidationsTest extends BaseTest {
 
-	@Test(groups= {"ErrorHandling"},retryAnalyzer=Retry.class)
-	public void LoginErrorValidation() throws IOException, InterruptedException {
-
 	
-		landingPage.loginApplication("anshika@gmail.com", "Iamki000");
-		Assert.assertEquals("Incorrect email or password.", landingPage.getErrorMessage());
-
-	}
-	
-
 	@Test
 	public void ProductErrorValidation() throws IOException, InterruptedException
 	{
 
 		String productName = "ZARA COAT 3";
-		ProductCatalogue productCatalogue = landingPage.loginApplication("rahulshetty@gmail.com", "Iamking@000");
+		ProductCatalogue productCatalogue = landingPage.loginApplication("rahulshetty@gmail.com", "T5FesMrb9Fm5a@");
 		List<WebElement> products = productCatalogue.getProductList();
 		productCatalogue.addProductToCart(productName);
 		CartPage cartPage = productCatalogue.goToCartPage();
+		//T5FesMrb9Fm5a@
 		
 		Boolean match = cartPage.VerifyProductDisplay("ZARA COAT 33");
 		Assert.assertFalse(match);
@@ -41,6 +33,17 @@ public class ErrorValidationsTest extends BaseTest {
 	
 
 	}
+
+
+	@Test(groups= {"ErrorHandling"})
+	public void LoginErrorValidation() throws IOException, InterruptedException {
+
+	
+		landingPage.loginApplication("rahulshetty@gmail.com", "T5FesMrb9Fm5a@");
+		Assert.assertEquals("Incorrect email or password.", landingPage.getErrorMessage());
+
+	}
+	
 
 	
 	

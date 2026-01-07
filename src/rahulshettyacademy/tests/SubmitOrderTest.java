@@ -1,4 +1,4 @@
-package rahulshettyacademy.tests;
+package rahulshettyacademy.tests.orig;
 
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
@@ -42,7 +42,6 @@ public class SubmitOrderTest extends BaseTest{
 
 		
 		ProductCatalogue productCatalogue = landingPage.loginApplication(input.get("email"), input.get("password"));
-		List<WebElement> products = productCatalogue.getProductList();
 		productCatalogue.addProductToCart(input.get("product"));
 		CartPage cartPage = productCatalogue.goToCartPage();
 
@@ -58,10 +57,10 @@ public class SubmitOrderTest extends BaseTest{
 	}
 	
 	@Test(dependsOnMethods= {"submitOrder"})
-	public void OrderHistoryTest()
+	public void OrderHistoryTest() throws InterruptedException
 	{
 		//"ZARA COAT 3";
-		ProductCatalogue productCatalogue = landingPage.loginApplication("anshika@gmail.com", "Iamking@000");
+		ProductCatalogue productCatalogue = landingPage.loginApplication(" ", "Iamking@000");
 		OrderPage ordersPage = productCatalogue.goToOrdersPage();
 		Assert.assertTrue(ordersPage.VerifyOrderDisplay(productName));
 		
@@ -87,7 +86,11 @@ public class SubmitOrderTest extends BaseTest{
 
 		
 		List<HashMap<String,String>> data = getJsonDataToMap(System.getProperty("user.dir")+"//src//test//java//rahulshettyacademy//data//PurchaseOrder.json");
-		return new Object[][]  {{data.get(0)}, {data.get(1) } };
+		Object[][] arr = new Object[data.size()][1];
+		for(int i=0; i<data.size(); i++) {
+			arr[i][0] = data.get(i);
+		}
+		return arr;
 		
 	}
 	
