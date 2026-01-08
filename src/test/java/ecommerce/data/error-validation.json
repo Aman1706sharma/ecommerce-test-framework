@@ -1,0 +1,29 @@
+[
+  {
+    "email": "invaliduser@test.com",
+    "password": "wrongpassword123",
+    "product": "ZARA COAT 3",
+    "description": "Negative Test: Invalid login credentials",
+    "testType": "negative",
+    "priority": "high",
+    "expectedError": "Incorrect email or password"
+  },
+  {
+    "email": "rahulshetty@gmail.com",
+    "password": "wrongpass",
+    "product": "ADIDAS ORIGINAL",
+    "description": "Negative Test: Wrong password",
+    "testType": "negative",
+    "priority": "high",
+    "expectedError": "Incorrect email or password"
+  },
+  {
+    "email": "",
+    "password": "3DXxEqR@3e7P2@",
+    "product": "LAPTOP",
+    "description": "Negative Test: Empty email field",
+    "testType": "negative",
+    "priority": "medium",
+    "expectedError": "Email is required"
+  }
+]

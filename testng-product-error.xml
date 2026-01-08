@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="ProductErrorValidationSuite">
+  <listeners>
+    <listener class-name="ecommerce.automation.TestComponents.Listeners"/>
+  </listeners>
+  <test name="ProductErrorValidationTest">
+    <classes>
+      <class name="ecommerce.automation.tests.ErrorValidationsTest">
+        <methods>
+          <include name="ProductErrorValidation"/>
+        </methods>
+      </class>
+    </classes>
+  </test>
+</suite>

@@ -3,26 +3,26 @@
 <suite name="Failed suite [Suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Submit Order Test(failed)">
     <classes>
-      <class name="rahulshettyacademy.tests.SubmitOrderTest">
+      <class name="ecommerce.automation.tests.SubmitOrderTest">
         <methods>
           <include name="tearDown"/>
           <include name="OrderHistoryTest"/>
           <include name="submitOrder"/>
           <include name="launchApplication"/>
         </methods>
-      </class> <!-- rahulshettyacademy.tests.SubmitOrderTest -->
+      </class> <!-- ecommerce.automation.tests.SubmitOrderTest -->
     </classes>
   </test> <!-- Submit Order Test(failed) -->
   <test thread-count="5" name="Error Validations Test(failed)">
     <classes>
-      <class name="rahulshettyacademy.tests.ErrorValidationsTest">
+      <class name="ecommerce.automation.tests.ErrorValidationsTest">
         <methods>
           <include name="LoginErrorValidation"/>
           <include name="tearDown"/>
           <include name="ProductErrorValidation"/>
           <include name="launchApplication"/>
         </methods>
-      </class> <!-- rahulshettyacademy.tests.ErrorValidationsTest -->
+      </class> <!-- ecommerce.automation.tests.ErrorValidationsTest -->
     </classes>
   </test> <!-- Error Validations Test(failed) -->
 </suite> <!-- Failed suite [Suite] -->

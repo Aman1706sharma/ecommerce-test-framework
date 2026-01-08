@@ -1,0 +1,26 @@
+[
+  {
+    "email": "rahulshetty@gmail.com",
+    "password": "3DXxEqR@3e7P2@",
+    "product": "ZARA COAT 3",
+    "description": "Test Case 1: Validate purchase flow for ZARA COAT 3",
+    "testType": "positive",
+    "priority": "high"
+  },
+  {
+    "email": "rahulshetty@gmail.com",
+    "password": "3DXxEqR@3e7P2@",
+    "product": "ADIDAS ORIGINAL",
+    "description": "Test Case 2: Validate purchase flow for ADIDAS ORIGINAL",
+    "testType": "positive",
+    "priority": "high"
+  },
+  {
+    "email": "rahulshetty@gmail.com",
+    "password": "3DXxEqR@3e7P2@",
+    "product": "LAPTOP",
+    "description": "Test Case 3: Validate purchase flow for LAPTOP",
+    "testType": "positive",
+    "priority": "high"
+  }
+]

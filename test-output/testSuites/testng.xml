@@ -4,12 +4,12 @@
   <test thread-count="5" name="Submit Order Test">
     <classes >
     
-      <class name="rahulshettyacademy.tests.SubmitOrderTest"/>
+      <class name="ecommerce.automation.tests.SubmitOrderTest"/>
     </classes>
   </test> <!-- Test -->
   <test thread-count="5" name="Error Validations Test" >
   <classes>
-  <class name="rahulshettyacademy.tests.ErrorValidationsTest"/>
+  <class name="ecommerce.automation.tests.ErrorValidationsTest"/>
   </classes>
   </test>
 </suite> <!-- Suite -->

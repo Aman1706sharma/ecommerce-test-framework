@@ -1,4 +1,5 @@
-rahulshettyacademy\tests\SimpleTest.class
-rahulshettyacademy\tests\StandAloneTest.class
-rahulshettyacademy\tests\SubmitOrderTest.class
-rahulshettyacademy\tests\ErrorValidationsTest.class
+ecommerce\automation\tests\FirstPurchaseTest.class
+test\java\rahulshettyacademy\tests\ErrorValidationsTest.class
+ecommerce\automation\tests\StandAloneTest.class
+ecommerce\automation\tests\SubmitOrderTest.class
+test\java\rahulshettyacademy\tests\SimpleTest.class

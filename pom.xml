@@ -3,110 +3,160 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     
   <modelVersion>4.0.0</modelVersion>
-  <groupId>Nframework</groupId>
-  <artifactId>Nframeworktest</artifactId>
-  <version>0.0.1-SNAPSHOT</version>
   
-  <dependencies>
+  <!-- ========== PROJECT INFORMATION ========== -->
+  <groupId>com.ecommerce.automation</groupId>
+  <artifactId>ecommerce-test-framework</artifactId>
+  <version>2.0.0-SNAPSHOT</version>
+  <name>E-Commerce Test Automation Framework</name>
+  <description>Enterprise-grade test automation framework using Selenium WebDriver, TestNG, and Page Object Model</description>
   
-  <dependency>
-    <groupId>io.cucumber</groupId>
-    <artifactId>cucumber-java</artifactId>
-    <version>7.5.0</version>
-</dependency>
-
-<!-- https://mvnrepository.com/artifact/io.cucumber/cucumber-testng -->
-<dependency>
-    <groupId>io.cucumber</groupId>
-    <artifactId>cucumber-testng</artifactId>
-    <version>7.14.0</version>
-</dependency>
-
-<!-- https://mvnrepository.com/artifact/com.aventstack/extentreports -->
-<dependency>
-  <groupId>com.aventstack</groupId>
-  <artifactId>extentreports</artifactId>
-  <version>5.1.2</version>
-</dependency>
-
-<!-- https://mvnrepository.com/artifact/io.github.bonigarcia/webdrivermanager -->
-<dependency>
-  <groupId>io.github.bonigarcia</groupId>
-  <artifactId>webdrivermanager</artifactId>
-  <version>6.2.0</version>
-</dependency>
-
-<!-- https://mvnrepository.com/artifact/com.fasterxml.jackson.core/jackson-databind -->
-<dependency>
-  <groupId>com.fasterxml.jackson.core</groupId>
-  <artifactId>jackson-databind</artifactId>
-  <version>2.19.2</version>
-</dependency>
-
-
-  
- <dependency>
-    <groupId>org.testng</groupId>
-    <artifactId>testng</artifactId>
-    <version>7.9.0</version>
-   
-</dependency>
-	
-
-<dependency>
-    <groupId>org.seleniumhq.selenium</groupId>
-    <artifactId>selenium-java</artifactId>
-    <version>4.25.0</version>
-</dependency>
-
-  
-  <!-- https://mvnrepository.com/artifact/org.seleniumhq.selenium/selenium-java -->
-
-  	<dependency>
-    <groupId>org.slf4j</groupId>
-    <artifactId>slf4j-nop</artifactId>
-    <version>2.0.17</version>       <!-- or latest 2.x version -->
-    <scope>test</scope>             <!-- only for tests -->
-</dependency>
-
-<!-- https://mvnrepository.com/artifact/commons-io/commons-io -->
-<dependency>
-    <groupId>commons-io</groupId>
-    <artifactId>commons-io</artifactId>
-    <version>2.15.1</version>
-</dependency>
-    
-    <!-- Note: a selenium-devtools-v<major> module may be added here if a matching CDP artifact is available for your Chrome version -->
-  </dependencies>
-  
+  <!-- ========== PROPERTIES - VERSION MANAGEMENT ========== -->
   <properties>
-    <!-- Pin ChromeDriver version to match local Chrome installation; can be overridden via -Dchromedriver.version -->
+    <!-- Java Version -->
+    <maven.compiler.source>21</maven.compiler.source>
+    <maven.compiler.target>21</maven.compiler.target>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+    
+    <!-- Dependency Versions - Updated to Latest Stable (January 2026) -->
+    <selenium.version>4.27.0</selenium.version>
+    <testng.version>7.10.2</testng.version>
+    <webdrivermanager.version>5.9.2</webdrivermanager.version>
+    <extentreports.version>5.1.2</extentreports.version>
+    <cucumber.version>7.20.1</cucumber.version>
+    <jackson.version>2.18.2</jackson.version>
+    <commons.io.version>2.18.0</commons.io.version>
+    <slf4j.version>2.0.16</slf4j.version>
+    
+    <!-- Plugin Versions -->
+    <maven.compiler.plugin.version>3.13.0</maven.compiler.plugin.version>
+    <maven.surefire.plugin.version>3.5.2</maven.surefire.plugin.version>
+    
+    <!-- ChromeDriver Version (can be overridden via -Dchromedriver.version) -->
     <chromedriver.version>143.0.7499.192</chromedriver.version>
   </properties>
   
-      <build>
+  <!-- ========== DEPENDENCIES ========== -->
+  <dependencies>
+  
+    <!-- ===== SELENIUM WEBDRIVER - Browser Automation ===== -->
+    <dependency>
+      <groupId>org.seleniumhq.selenium</groupId>
+      <artifactId>selenium-java</artifactId>
+      <version>${selenium.version}</version>
+    </dependency>
+    
+    <!-- ===== TESTNG - Testing Framework ===== -->
+    <dependency>
+      <groupId>org.testng</groupId>
+      <artifactId>testng</artifactId>
+      <version>${testng.version}</version>
+    </dependency>
+    
+    <!-- ===== WEBDRIVER MANAGER - Automatic Driver Management ===== -->
+    <dependency>
+      <groupId>io.github.bonigarcia</groupId>
+      <artifactId>webdrivermanager</artifactId>
+      <version>${webdrivermanager.version}</version>
+    </dependency>
+    
+    <!-- ===== EXTENT REPORTS - Professional Test Reporting ===== -->
+    <dependency>
+      <groupId>com.aventstack</groupId>
+      <artifactId>extentreports</artifactId>
+      <version>${extentreports.version}</version>
+    </dependency>
+    
+    <!-- ===== JACKSON - JSON Processing for Data-Driven Testing ===== -->
+    <dependency>
+      <groupId>com.fasterxml.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
+      <version>${jackson.version}</version>
+    </dependency>
+    
+    <!-- ===== COMMONS IO - File and Stream Utilities ===== -->
+    <dependency>
+      <groupId>commons-io</groupId>
+      <artifactId>commons-io</artifactId>
+      <version>${commons.io.version}</version>
+    </dependency>
+    
+    <!-- ===== CUCUMBER - BDD Framework (Optional) ===== -->
+    <dependency>
+      <groupId>io.cucumber</groupId>
+      <artifactId>cucumber-java</artifactId>
+      <version>${cucumber.version}</version>
+    </dependency>
+    
+    <dependency>
+      <groupId>io.cucumber</groupId>
+      <artifactId>cucumber-testng</artifactId>
+      <version>${cucumber.version}</version>
+    </dependency>
+    
+    <!-- ===== SLF4J - Logging (Test Scope) ===== -->
+    <dependency>
+      <groupId>org.slf4j</groupId>
+      <artifactId>slf4j-nop</artifactId>
+      <version>${slf4j.version}</version>
+      <scope>test</scope>
+    </dependency>
+    
+  </dependencies>
+  
+  <!-- ========== BUILD CONFIGURATION ========== -->
+  <build>
     <sourceDirectory>src</sourceDirectory>
+    <testSourceDirectory>src/test/java</testSourceDirectory>
+    
     <plugins>
+      
+      <!-- ===== MAVEN COMPILER PLUGIN - Java Compilation ===== -->
       <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-compiler-plugin</artifactId>
-        <version>3.13.0</version>
+        <version>${maven.compiler.plugin.version}</version>
         <configuration>
           <release>21</release>
+          <encoding>UTF-8</encoding>
+          <showWarnings>true</showWarnings>
+          <showDeprecation>true</showDeprecation>
         </configuration>
       </plugin>
+      
+      <!-- ===== MAVEN SUREFIRE PLUGIN - Test Execution ===== -->
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
-        <version>3.2.5</version>
+        <version>${maven.surefire.plugin.version}</version>
         <configuration>
+          <!-- TestNG Suite XML File -->
           <suiteXmlFiles>
-            <suiteXmlFile>testng.xml</suiteXmlFile>
+            <suiteXmlFile>test-output/testSuites/Purchase.xml</suiteXmlFile>
           </suiteXmlFiles>
+          
+          <!-- System Properties for Test Execution -->
           <systemPropertyVariables>
             <chromedriver.version>${chromedriver.version}</chromedriver.version>
           </systemPropertyVariables>
+          
+          <!-- JVM Configuration -->
+          <jvm>C:\jdk21\jdk-21.0.8\bin\java</jvm>
+          
+          <!-- Parallel Execution Configuration (Optional - Uncomment to enable) -->
+          <!-- <parallel>methods</parallel> -->
+          <!-- <threadCount>3</threadCount> -->
+          
+          <!-- Test Failure Configuration -->
+          <testFailureIgnore>false</testFailureIgnore>
+          
+          <!-- Detailed Test Output -->
+          <printSummary>true</printSummary>
         </configuration>
       </plugin>
+      
     </plugins>
   </build>
+  
 </project>
