@@ -24,7 +24,6 @@
     <testng.version>7.10.2</testng.version>
     <webdrivermanager.version>5.9.2</webdrivermanager.version>
     <extentreports.version>5.1.2</extentreports.version>
-    <cucumber.version>7.20.1</cucumber.version>
     <jackson.version>2.18.2</jackson.version>
     <commons.io.version>2.18.0</commons.io.version>
     <slf4j.version>2.0.16</slf4j.version>
@@ -82,19 +81,6 @@
       <version>${commons.io.version}</version>
     </dependency>
     
-    <!-- ===== CUCUMBER - BDD Framework (Optional) ===== -->
-    <dependency>
-      <groupId>io.cucumber</groupId>
-      <artifactId>cucumber-java</artifactId>
-      <version>${cucumber.version}</version>
-    </dependency>
-    
-    <dependency>
-      <groupId>io.cucumber</groupId>
-      <artifactId>cucumber-testng</artifactId>
-      <version>${cucumber.version}</version>
-    </dependency>
-    
     <!-- ===== SLF4J - Logging (Test Scope) ===== -->
     <dependency>
       <groupId>org.slf4j</groupId>
@@ -133,7 +119,7 @@
         <configuration>
           <!-- TestNG Suite XML File -->
           <suiteXmlFiles>
-            <suiteXmlFile>test-output/testSuites/Purchase.xml</suiteXmlFile>
+            <suiteXmlFile>testng-alltests.xml</suiteXmlFile>
           </suiteXmlFiles>
           
           <!-- System Properties for Test Execution -->

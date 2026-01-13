@@ -47,10 +47,10 @@ This is a comprehensive, enterprise-grade test automation framework built using 
 |-----------|------------|---------|
 | **Language** | Java | 21 LTS |
 | **Build Tool** | Maven | 3.9.x |
-| **Testing Framework** | TestNG | 7.8.0 |
-| **Automation Tool** | Selenium WebDriver | 4.25.0 |
-| **Browser Management** | WebDriverManager | 5.6.2 |
-| **JSON Processing** | Jackson Databind | 2.16.0 |
+| **Testing Framework** | TestNG | 7.10.2 |
+| **Automation Tool** | Selenium WebDriver | 4.27.0 |
+| **Browser Management** | WebDriverManager | 5.9.2 |
+| **JSON Processing** | Jackson Databind | 2.18.2 |
 | **Logging** | Java Util Logging | Built-in |
 
 ## 📋 Key Features
